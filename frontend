@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sudoku Solver ✨</title>
+  <style>
+    body {
+      background-color: #ffeef5;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 20px;
+      color: #4a4a4a;
+    }
+
+    h1 {
+      color: #ff6fa1;
+    }
+
+    textarea {
+      width: 300px;
+      height: 180px;
+      border: 2px solid #ffb3cd;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 16px;
+      resize: none;
+      background-color: #fff6fa;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff91af;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(9, 40px);
+      grid-template-rows: repeat(9, 40px);
+      gap: 3px;
+      margin: 30px auto;
+      width: fit-content;
+    }
+
+    .cell {
+      width: 40px;
+      height: 40px;
+      background-color: #fff;
+      border: 1px solid #ffb3cd;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .filled {
+      background-color: #ffe4ed;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Sudoku Solver 💖</h1>
+  
+  <p>Enter Sudoku below (use "." for empty cells):</p>
+  <textarea id="sudokuInput" placeholder="53..7....&#10;6..195...&#10;...98....&#10;8...6...3&#10;4..8.3..1&#10;7...2...6&#10;...6....28&#10;...419..5&#10;....8..79"></textarea>
+  
+  <br />
+  <button onclick="solveSudoku()">Solve ✨</button>
+
+  <div id="gridContainer" class="grid"></div>
+
+  <script>
+    // TEMPORARY: just to test grid UI
+    function solveSudoku() {
+      const testBoard = [
+        ['5','3','.','.','7','.','.','.','.'],
+        ['6','.','.','1','9','5','.','.','.'],
+        ['.','9','8','.','.','.','.','6','.'],
+        ['8','.','.','.','6','.','.','.','3'],
+        ['4','.','.','8','.','3','.','.','1'],
+        ['7','.','.','.','2','.','.','.','6'],
+        ['.','6','.','.','.','.','2','8','.'],
+        ['.','.','.','4','1','9','.','.','5'],
+        ['.','.','.','.','8','.','.','7','9']
+      ];
+
+      const grid = document.getElementById('gridContainer');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < 9; i++) {
+        for (let j = 0; j < 9; j++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          if (testBoard[i][j] !== '.') {
+            cell.textContent = testBoard[i][j];
+            cell.classList.add('filled');
+          } else {
+            cell.textContent = '';
+          }
+          grid.appendChild(cell);
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
